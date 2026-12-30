@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Godzilla — v0.3.5</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="wrap">
+  <header><span>GODZILLA · v0.3.5</span><span id="score">DAÑO: 0%</span></header>
+  <div id="screen"><canvas id="game" width="720" height="405"></canvas></div>
+  <div class="controls">
+    <div class="pad"><button class="btn" data-key="left">◀</button><button class="btn" data-key="right">▶</button></div>
+    <div class="pad"><button class="btn" data-key="hit">GOLPE</button><button class="btn fire" data-key="breath">ALIENTO<br>ATÓMICO</button></div>
+  </div>
+</div>
+<div id="rotate">Gira el iPad a horizontal</div>
+<!-- El orden importa: cada archivo usa los anteriores -->
+<script src="js/config.js"></script>
+<script src="js/input.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
