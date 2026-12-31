@@ -1,8 +1,8 @@
 // Une teclado y pantalla táctil en un solo objeto: Input.keys
 const Input = (() => {
-  const keys = {left:false, right:false, hit:false, breath:false};
+  const keys = {left:false, right:false, hit:false, breath:false, up:false, down:false};
   const keyboard = new Set(), fingers = new Map(); // dedo -> acción
-  const MAP = {ArrowLeft:'left', ArrowRight:'right', ' ':'hit', x:'breath', X:'breath'};
+  const MAP = {ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up', ArrowDown:'down', ' ':'hit', x:'breath', X:'breath'};
   const buttons = document.querySelectorAll('.btn');
 
   function refresh() {
@@ -25,5 +25,9 @@ const Input = (() => {
   // Si cambias de app, se sueltan todos los botones
   addEventListener('blur', () => { keyboard.clear(); fingers.clear(); refresh(); });
   addEventListener('contextmenu', e => e.preventDefault());
-  return {keys};
+  // Un toque en la pantalla del juego (o Enter) pasa de menú o de texto
+  let tapped = false;
+  document.getElementById('screen').addEventListener('pointerup', () => tapped = true);
+  addEventListener('keydown', e => { if (e.key === 'Enter') tapped = true; });
+  return {keys, takeTap() { const t = tapped; tapped = false; return t; }};
 })();

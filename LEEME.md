@@ -1,4 +1,8 @@
-# v0.3.5
+# v0.6.1
+Teclado: ↑ salto, ↓ agacharse. `img/cabeza_tira.png` (5 inclinaciones) y `img/agachado.png`.
+Textos, historia y dedicatoria en `js/textos.js`. Jefe: `img/jefe.png`.
+Sonido en `js/sound.js` (se activa al primer toque). Destruir varias cosas seguidas multiplica los puntos.
+Tanques: golpéalos o aplástalos. Helicópteros: golpe o aliento atómico. El rayo atraviesa todo lo que alcanza. Dificultad en `js/config.js`.
 Para cambiar una animación, sustituye su PNG en `img/` (mismo nombre, fotogramas de 176 px de ancho, pies abajo).
 `andar_tira` y `pegar_tira` son las tuyas. `aliento_tira` tiene 4: carga, boca encendida, disparo y humo. `rayo.png` va aparte.
 
